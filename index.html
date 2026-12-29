@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acces Digital · Colección Metal</title>
+<meta name="description" content="Tarjetas NFC de acero, grabadas a láser con tu nombre. Un toque al celular y tus datos quedan guardados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b1020;--bg2:#121a33;--ink:#eef1f8;--mute:#a9b1c7;--line:rgb(255 255 255 / .12);--card:rgb(255 255 255 / .04);--accent:#cdb8ff}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;color:var(--ink);font:400 16px/1.5 Inter,system-ui,sans-serif;
+    background:radial-gradient(120% 70% at 50% 0%,#1d2750 0%,var(--bg) 60%) #0b1020;min-height:100vh}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .serif{font-family:"Cormorant Garamond",Georgia,serif}
+  header{text-align:center;padding:48px 0 8px}
+  .icon{width:64px;height:64px;border-radius:14px;object-fit:cover;box-shadow:0 8px 24px rgb(0 0 0 / .4)}
+  .brand{margin:10px 0 0;font:600 12px/1 Inter;letter-spacing:.28em}
+  h1{margin:14px 0 10px;font:600 clamp(40px,7vw,64px)/1.05 "Cormorant Garamond",serif}
+  .lead{max-width:440px;margin:0 auto;color:var(--mute)}
+  /* escenario 3D */
+  .stage{position:relative;margin:28px auto 0;width:min(100%,520px);height:min(62vw,340px);perspective:1200px;
+    touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+  .stage:active{cursor:grabbing}
+  .float{position:absolute;left:50%;top:6%;width:min(78%,380px);aspect-ratio:85.6/54;transform:translateX(-50%);
+    animation:float 4s ease-in-out infinite;transform-style:preserve-3d}
+  @keyframes float{50%{translate:0 -10px}}
+  .card{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+  .face{position:absolute;inset:0;border-radius:4.5%/7%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    box-shadow:0 30px 50px rgb(0 0 0 / .45),inset 0 0 0 1px rgb(255 255 255 / .35)}
+  .face img.tex{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .back{transform:rotateY(180deg) translateZ(1.2px)}
+  .front{transform:translateZ(1.2px)}
+  .edge{position:absolute;inset:0;border-radius:4.5%/7%;background:#777;transform:translateZ(0)}
+  .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgb(255 255 255 / .45) 48%,transparent 62%);
+    background-size:260% 100%;background-position:var(--sx,120%) 0;mix-blend-mode:overlay;pointer-events:none}
+  .eng{position:absolute;left:7%;top:38%;color:rgb(30 25 20 / .62);text-shadow:0 1px 0 rgb(255 255 255 / .45)}
+  .eng b{display:block;font:600 clamp(16px,4.2vw,24px)/1 "Cormorant Garamond",serif}
+  .eng span{display:block;margin-top:6px;font:600 clamp(7px,1.7vw,9px)/1 Inter;letter-spacing:.14em;text-transform:uppercase}
+  .nfc{position:absolute;right:7%;top:10%;width:9%;color:rgb(30 25 20 / .55)}
+  .bk-logo{position:absolute;left:8%;bottom:12%;font:600 clamp(13px,3.4vw,19px)/1 "Cormorant Garamond",serif;color:rgb(30 25 20 / .6);text-shadow:0 1px 0 rgb(255 255 255 / .4)}
+  .bk-icon{position:absolute;left:8%;top:12%;width:16%;aspect-ratio:1;border-radius:18%;opacity:.85;mix-blend-mode:multiply}
+  .qr{position:absolute;right:8%;bottom:12%;width:19%;aspect-ratio:1;opacity:.75}
+  .is-dark .eng,.is-dark .bk-logo{color:rgb(255 255 255 / .75);text-shadow:0 1px 0 rgb(0 0 0 / .4)}
+  .ped{position:absolute;left:50%;bottom:4%;width:min(70%,330px);aspect-ratio:5/1;transform:translateX(-50%);border-radius:50%;
+    background:radial-gradient(60% 70% at 50% 35%,#3a4566,#151b30 70%);box-shadow:0 18px 30px rgb(0 0 0 / .55),inset 0 2px 0 rgb(255 255 255 / .15)}
+  .ped::after{content:"";position:absolute;inset:18% 30%;border-radius:50%;background:radial-gradient(closest-side,rgb(200 210 255 / .35),transparent)}
+  .ctrl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+  .arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+  .arrow:hover{background:rgb(255 255 255 / .1)}
+  .dots{display:flex;gap:8px}
+  .dot{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:rgb(255 255 255 / .3);cursor:pointer;transition:width .25s}
+  .dot[aria-current="true"]{width:22px;background:#fff}
+  .hint{text-align:center;color:var(--mute);font-size:13px;margin:8px 0 0}
+  .info{max-width:520px;margin:18px auto 0;text-align:center;padding:22px;border:1px solid var(--line);background:var(--card);border-radius:18px}
+  .num{font:600 12px/1 Inter;letter-spacing:.2em;color:var(--mute)}
+  .info h2{margin:8px 0 6px;font:600 34px/1.1 "Cormorant Garamond",serif;letter-spacing:.03em}
+  .info p{margin:4px 0}
+  .ideal{color:var(--mute);font-size:14px}.ideal em{font-style:normal;color:var(--accent)}
+  .btn{display:inline-block;margin-top:14px;padding:12px 26px;border-radius:999px;background:#fff;color:#111;font:600 14px/1 Inter;text-decoration:none;border:0;cursor:pointer}
+  section{padding:56px 0 0}
+  .kicker{text-align:center;font:600 11px/1 Inter;letter-spacing:.28em;color:var(--mute)}
+  h3{text-align:center;margin:10px 0 24px;font:600 clamp(30px,5vw,40px)/1.1 "Cormorant Garamond",serif}
+  .grid{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:700px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+  .box{padding:18px 20px;border:1px solid var(--line);background:var(--card);border-radius:16px}
+  .box b{display:block;font-weight:600}.box span{color:var(--mute);font-size:14px}
+  .step i{display:block;font:500 22px/1 "Cormorant Garamond",serif;font-style:normal;color:var(--accent);margin-bottom:6px}
+  .cta{margin-top:24px;text-align:center;padding:36px 20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgb(255 255 255 / .06),rgb(255 255 255 / .02))}
+  .cta h3{margin:8px 0 0;font-style:italic}
+  footer{display:flex;align-items:center;justify-content:center;gap:10px;padding:40px 0 60px;color:var(--mute);font-size:13px}
+  footer img{width:26px;height:26px;border-radius:6px}
+  .up{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+    background:rgb(18 26 51 / .9);color:#fff;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+  .up.on{opacity:1;pointer-events:auto}
+  @media (prefers-reduced-motion:reduce){.float{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="icon" src="icono.jpg" alt="Acces Digital">
+    <p class="brand">ACCES DIGITAL</p>
+    <h1>Colección Metal</h1>
+    <p class="lead">Tarjetas NFC de acero, grabadas a láser con tu nombre. Un toque al celular y tus datos quedan guardados.</p>
+  </header>
+
+  <div class="stage" id="stage" aria-label="Tarjeta en 3D. Deslizá para girarla.">
+    <div class="ped" aria-hidden="true"></div>
+    <div class="float">
+      <div class="card" id="card">
+        <div class="edge" id="edge"></div>
+        <div class="face front" id="front">
+          <img class="tex" id="texF" src="oro_cepillado.jpg" alt="">
+          <svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 8.5a5 5 0 0 1 0 7"/><path d="M12 5.5a9.5 9.5 0 0 1 0 13"/><path d="M16 3a13 13 0 0 1 0 18"/></svg>
+          <div class="eng"><b>Dra. Valentina Ríos</b><span>Médica dermatóloga</span></div>
+          <div class="shine"></div>
+        </div>
+        <div class="face back" id="back">
+          <img class="tex" id="texB" src="oro_cepillado.jpg" alt="" style="transform:scaleX(-1)">
+          <img class="bk-icon" src="icono.jpg" alt="">
+          <div class="bk-logo">Acces Digital</div>
+          <svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges"><g fill="rgb(20 18 16)" id="qr"></g></svg>
+          <div class="shine"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ctrl">
+    <button class="arrow" id="prev" aria-label="Anterior">‹</button>
+    <div class="dots" id="dots"></div>
+    <button class="arrow" id="next" aria-label="Siguiente">›</button>
+  </div>
+  <p class="hint">Deslizá sobre la tarjeta para girarla</p>
+
+  <div class="info" aria-live="polite">
+    <div class="num" id="num">01 / 04</div>
+    <h2 id="name">Oro Cepillado</h2>
+    <p id="desc"></p>
+    <p class="ideal">Ideal para <em id="ideal"></em></p>
+    <button class="btn" id="want">La quiero</button>
+  </div>
+
+  <section>
+    <div class="kicker">EN CADA PIEZA</div>
+    <h3>Lo que tiene cada tarjeta</h3>
+    <div class="grid two">
+      <div class="box"><b>Acero inoxidable</b><span>Pesada y resistente.</span></div>
+      <div class="box"><b>Chip NFC NTAG216</b><span>Funciona con cualquier celular con NFC, sin apps.</span></div>
+      <div class="box"><b>Grabado láser</b><span>Tu nombre, título y logo.</span></div>
+      <div class="box"><b>Tu perfil digital</b><span>WhatsApp, turnos, dirección y redes, actualizable sin reimprimir.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">TRES PASOS</div>
+    <h3>Cómo funciona</h3>
+    <div class="grid three">
+      <div class="box step"><i>1</i><b>Elegís el acabado</b></div>
+      <div class="box step"><i>2</i><b>Lo grabamos con tus datos</b></div>
+      <div class="box step"><i>3</i><b>Acercás la tarjeta a un celular y se abre tu perfil</b></div>
+    </div>
+    <div class="cta">
+      <div class="kicker">COLECCIÓN METAL</div>
+      <h3>Una tarjeta de metal se recuerda</h3>
+      <button class="btn" id="want2">La quiero</button>
+    </div>
+  </section>
+
+  <footer><img src="icono.jpg" alt="">Acces Digital · Salta, Argentina</footer>
+</div>
+<button class="up" id="up" aria-label="Volver arriba">▲</button>
+
+<script>
+(function(){
+  // Para activar el botón: poné acá tu número de WhatsApp con código de país, sin + ni espacios (ej: 5493871234567)
+  var WHATSAPP = "";
+  var P = [
+    {n:"Oro Cepillado", img:"oro_cepillado.jpg", edge:"#b89a62", d:"Acero inoxidable con acabado dorado cepillado, brillo satinado y sobrio.", i:"abogados, escribanos y directivos."},
+    {n:"Oro Espejo", img:"oro_espejo.jpg", edge:"#c8973a", d:"Dorado pulido espejo, de alto brillo.", i:"quien quiere impactar en la primera reunión."},
+    {n:"Plata Espejo", img:"plata_espejo.jpg", edge:"#9ea4ad", d:"Plateado pulido espejo, elegante y moderno.", i:"médicos, odontólogos y consultorios."},
+    {n:"Arcoíris Espejo", img:"arcoiris.jpg", edge:"#7a6bd0", d:"Acero tornasolado arcoíris efecto espejo, la pieza más llamativa.", i:"estética, belleza y creativos."}
+  ];
+  var $=function(id){return document.getElementById(id)};
+  var card=$("card"), stage=$("stage"), cur=0;
+  // QR decorativo
+  var q="", seed=7; function r(){seed=(seed*9301+49297)%233280;return seed/233280}
+  for(var y=0;y<21;y++)for(var x=0;x<21;x++){var f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);
+    var on=f?((x%14<7&&y%14<7)&&(x%14==0||x%14==6||y%14==0||y%14==6||(x%14>1&&x%14<5&&y%14>1&&y%14<5))):r()>.5;
+    if(f&&x>13&&y<7){var xx=x-14;on=(xx==0||xx==6||y==0||y==6||(xx>1&&xx<5&&y>1&&y<5))}
+    if(f&&x<7&&y>13){var yy=y-14;on=(x==0||x==6||yy==0||yy==6||(x>1&&x<5&&yy>1&&yy<5))}
+    if(on)q+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'}
+  $("qr").innerHTML=q;
+  // puntos
+  P.forEach(function(p,k){var b=document.createElement("button");b.className="dot";b.setAttribute("aria-label",p.n);b.onclick=function(){go(k)};$("dots").appendChild(b)});
+  function show(){
+    var p=P[cur];
+    $("texF").src=p.img; $("texB").src=p.img; $("edge").style.background=p.edge;
+    $("num").textContent="0"+(cur+1)+" / 04"; $("name").textContent=p.n; $("desc").textContent=p.d; $("ideal").textContent=p.i;
+    document.querySelectorAll(".dot").forEach(function(d,k){d.setAttribute("aria-current",k===cur?"true":"false")});
+  }
+  function go(k){cur=(k+P.length)%P.length; show(); spin=720; }
+  $("prev").onclick=function(){go(cur-1)}; $("next").onclick=function(){go(cur+1)};
+  // rotación: giro automático lento + arrastre horizontal (el scroll vertical queda libre)
+  var ang=-20, vel=0, spin=0, drag=false, lx=0, ly=0, decided=false, horiz=false, last=performance.now();
+  var shines=document.querySelectorAll(".shine");
+  function frame(t){
+    var dt=Math.min(50,t-last); last=t;
+    if(!drag){
+      if(spin>0){var s=Math.min(spin,dt*1.1);ang+=s;spin-=s}
+      else{ang+=vel*dt; vel*=0.95; if(Math.abs(vel)<0.02) ang+=0.018*dt;}
+    }
+    card.style.transform="rotateX(8deg) rotateY("+ang+"deg)";
+    var sx=(120-((ang%360+360)%360)/360*160)+"%"; shines.forEach(function(s){s.style.setProperty("--sx",sx)});
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  stage.addEventListener("pointerdown",function(e){drag=true;decided=false;horiz=false;lx=e.clientX;ly=e.clientY;vel=0;spin=0},{passive:true});
+  window.addEventListener("pointermove",function(e){
+    if(!drag)return; var dx=e.clientX-lx, dy=e.clientY-ly;
+    if(!decided&&(Math.abs(dx)>6||Math.abs(dy)>6)){decided=true;horiz=Math.abs(dx)>Math.abs(dy)}
+    if(!decided)return; if(!horiz){drag=false;return}
+    ang+=dx*0.6; vel=dx*0.6/16; lx=e.clientX; ly=e.clientY;
+  },{passive:true});
+  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){window.addEventListener(ev,function(){drag=false},{passive:true})});
+  // La quiero
+  function want(){
+    var msg="Hola! Quiero la tarjeta "+P[cur].n+" de Acces Digital.";
+    if(WHATSAPP){window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank")}
+    else{alert("Pronto vas a poder pedir la "+P[cur].n+" por WhatsApp.")}
+  }
+  $("want").onclick=want; $("want2").onclick=want;
+  // volver arriba
+  var up=$("up"); window.addEventListener("scroll",function(){up.classList.toggle("on",scrollY>300)},{passive:true});
+  up.onclick=function(){scrollTo({top:0,behavior:"smooth"})};
+  show();
+})();
+</script>
+</body>
+</html>
